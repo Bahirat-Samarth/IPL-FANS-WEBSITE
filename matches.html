@@ -1,162 +1,209 @@
-<section class="mi-champions">
 
-  <h1>🏆 FIVE TIMES IPL CHAMPIONS</h1>
-  <p class="tagline">ONE TEAM • FIVE TROPHIES • ONE LEGACY</p>
-
-  <div class="trophy-grid">
-
-    <!-- 2013 -->
-    <div class="trophy-card">
-      <h2>🏆 CHAMPIONS 2013</h2>
-      <img src="YOUR_2013_IMAGE_URL" alt="Mumbai Indians 2013 Trophy Celebration">
-      <div class="details">
-        <h3>Mumbai Indians vs Chennai Super Kings</h3>
-        <p>👑 Captain: Rohit Sharma</p>
-        <p>🏟️ Stadium: Eden Gardens, Kolkata</p>
-        <p>🏆 Victory: Won by 23 Runs</p>
-        <a href="https://www.jiohotstar.com/search?query=IPL%202013%20Final%20MI%20CSK" target="_blank">▶ WATCH 2013 HIGHLIGHTS</a>
-      </div>
-    </div>
-
-    <!-- 2015 -->
-    <div class="trophy-card">
-      <h2>🏆 CHAMPIONS 2015</h2>
-      <img src="YOUR_2015_IMAGE_URL" alt="Mumbai Indians 2015 Trophy Celebration">
-      <div class="details">
-        <h3>Mumbai Indians vs Chennai Super Kings</h3>
-        <p>👑 Captain: Rohit Sharma</p>
-        <p>🏟️ Stadium: Eden Gardens, Kolkata</p>
-        <p>🏆 Victory: Won by 41 Runs</p>
-        <a href="https://www.jiohotstar.com/search?query=IPL%202015%20Final%20MI%20CSK" target="_blank">▶ WATCH 2015 HIGHLIGHTS</a>
-      </div>
-    </div>
-
-    <!-- 2017 -->
-    <div class="trophy-card">
-      <h2>🏆 CHAMPIONS 2017</h2>
-      <img src="YOUR_2017_IMAGE_URL" alt="Mumbai Indians 2017 Trophy Celebration">
-      <div class="details">
-        <h3>Mumbai Indians vs Rising Pune Supergiant</h3>
-        <p>👑 Captain: Rohit Sharma</p>
-        <p>🏟️ Stadium: Rajiv Gandhi Stadium, Hyderabad</p>
-        <p>🏆 Victory: Won by 1 Run</p>
-        <a href="https://www.jiohotstar.com/search?query=IPL%202017%20Final%20MI%20RPS" target="_blank">▶ WATCH 2017 HIGHLIGHTS</a>
-      </div>
-    </div>
-
-    <!-- 2019 -->
-    <div class="trophy-card">
-      <h2>🏆 CHAMPIONS 2019</h2>
-      <img src="YOUR_2019_IMAGE_URL" alt="Mumbai Indians 2019 Trophy Celebration">
-      <div class="details">
-        <h3>Mumbai Indians vs Chennai Super Kings</h3>
-        <p>👑 Captain: Rohit Sharma</p>
-        <p>🏟️ Stadium: Rajiv Gandhi Stadium, Hyderabad</p>
-        <p>🏆 Victory: Won by 1 Run</p>
-        <a href="https://www.jiohotstar.com/search?query=IPL%202019%20Final%20MI%20CSK" target="_blank">▶ WATCH 2019 HIGHLIGHTS</a>
-      </div>
-    </div>
-
-    <!-- 2020 -->
-    <div class="trophy-card">
-      <h2>🏆 CHAMPIONS 2020</h2>
-      <img src="YOUR_2020_IMAGE_URL" alt="Mumbai Indians 2020 Trophy Celebration">
-      <div class="details">
-        <h3>Mumbai Indians vs Delhi Capitals</h3>
-        <p>👑 Captain: Rohit Sharma</p>
-        <p>🏟️ Stadium: Dubai International Cricket Stadium</p>
-        <p>🏆 Victory: Won by 5 Wickets</p>
-        <a href="https://www.jiohotstar.com/search?query=IPL%202020%20Final%20MI%20DC" target="_blank">▶ WATCH 2020 HIGHLIGHTS</a>
-      </div>
-    </div>
-
-  </div>
-</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mumbai Indians - Five Times Champions</title>
 
 <style>
-.mi-champions {
-  background: #001746;
-  padding: 40px 18px;
-  color: white;
-  text-align: center;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
   font-family: Arial, sans-serif;
+  background: #00143d;
+  color: white;
 }
 
-.mi-champions h1 {
-  color: #FFD700;
+header {
+  background: #002b70;
+  text-align: center;
+  padding: 30px 15px;
+  border-bottom: 3px solid gold;
+}
+
+header h1 {
+  color: gold;
   font-size: 32px;
+  margin: 0;
 }
 
-.tagline {
-  color: #ddd;
+header p {
   letter-spacing: 2px;
-  margin-bottom: 35px;
+}
+
+.trophy-section {
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.trophy-section h2 {
+  color: gold;
+  font-size: 27px;
 }
 
 .trophy-grid {
+  max-width: 1200px;
+  margin: 25px auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 25px;
-  max-width: 1250px;
-  margin: auto;
 }
 
-.trophy-card {
-  background: #082b65;
-  border: 2px solid #d4af37;
+.card {
+  background: #063276;
+  border: 2px solid gold;
   border-radius: 15px;
   overflow: hidden;
   transition: 0.3s;
 }
 
-.trophy-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 10px 25px #0008;
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px #0008;
 }
 
-.trophy-card h2 {
-  color: #FFD700;
+.card h3 {
+  color: gold;
+  font-size: 23px;
   padding: 12px;
 }
 
-.trophy-card img {
+.card img {
   width: 100%;
-  height: 230px;
+  height: 240px;
   object-fit: cover;
+  display: block;
   background: #102f68;
 }
 
-.details {
+.info {
   padding: 18px;
 }
 
-.details h3 {
+.info h4 {
   font-size: 17px;
 }
 
-.details p {
-  font-size: 14px;
+.info p {
   line-height: 1.6;
+  font-size: 14px;
 }
 
-.details a {
+.watch {
   display: block;
-  background: #FFD700;
-  color: #001746;
-  padding: 14px 8px;
-  border-radius: 8px;
+  margin-top: 20px;
+  padding: 14px;
+  background: gold;
+  color: #00143d;
   text-decoration: none;
   font-weight: bold;
-  margin-top: 20px;
+  border-radius: 8px;
 }
 
-.details a:hover {
+.watch:hover {
   background: white;
 }
 
-@media(max-width:600px) {
-  .mi-champions h1 {
-    font-size: 24px;
-  }
+footer {
+  text-align: center;
+  background: #002b70;
+  padding: 20px;
+  color: gold;
 }
+
 </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🏆 MUMBAI INDIANS</h1>
+  <p>FIVE TIMES IPL CHAMPIONS</p>
+</header>
+
+<section class="trophy-section">
+
+<h2>🏆 OUR FIVE IPL TROPHIES</h2>
+<p>Five Victories • One Legacy • One Family</p>
+
+<div class="trophy-grid">
+
+<!-- 2013 -->
+<div class="card">
+  <h3>🏆 IPL CHAMPIONS 2013</h3>
+  <img src="./images/mi-2013.jpg" alt="Mumbai Indians 2013 Trophy">
+  <div class="info">
+    <h4>MI vs Chennai Super Kings</h4>
+    <p>👑 Captain: Rohit Sharma</p>
+    <p>🏟️ Eden Gardens, Kolkata</p>
+    <p>🏆 Won by 23 Runs</p>
+    <a class="watch" href="https://www.jiohotstar.com/search?query=IPL%202013%20MI%20CSK%20Final" target="_blank">▶ WATCH 2013 HIGHLIGHTS</a>
+  </div>
+</div>
+
+<!-- 2015 -->
+<div class="card">
+  <h3>🏆 IPL CHAMPIONS 2015</h3>
+  <img src="./images/mi-2015.jpg" alt="Mumbai Indians 2015 Trophy">
+  <div class="info">
+    <h4>MI vs Chennai Super Kings</h4>
+    <p>👑 Captain: Rohit Sharma</p>
+    <p>🏟️ Eden Gardens, Kolkata</p>
+    <p>🏆 Won by 41 Runs</p>
+    <a class="watch" href="https://www.jiohotstar.com/search?query=IPL%202015%20MI%20CSK%20Final" target="_blank">▶ WATCH 2015 HIGHLIGHTS</a>
+  </div>
+</div>
+
+<!-- 2017 -->
+<div class="card">
+  <h3>🏆 IPL CHAMPIONS 2017</h3>
+  <img src="./images/mi-2017.jpg" alt="Mumbai Indians 2017 Trophy">
+  <div class="info">
+    <h4>MI vs Rising Pune Supergiant</h4>
+    <p>👑 Captain: Rohit Sharma</p>
+    <p>🏟️ Hyderabad Stadium</p>
+    <p>🏆 Won by 1 Run</p>
+    <a class="watch" href="https://www.jiohotstar.com/search?query=IPL%202017%20MI%20RPS%20Final" target="_blank">▶ WATCH 2017 HIGHLIGHTS</a>
+  </div>
+</div>
+
+<!-- 2019 -->
+<div class="card">
+  <h3>🏆 IPL CHAMPIONS 2019</h3>
+  <img src="./images/mi-2019.jpg" alt="Mumbai Indians 2019 Trophy">
+  <div class="info">
+    <h4>MI vs Chennai Super Kings</h4>
+    <p>👑 Captain: Rohit Sharma</p>
+    <p>🏟️ Hyderabad Stadium</p>
+    <p>🏆 Won by 1 Run</p>
+    <a class="watch" href="https://www.jiohotstar.com/search?query=IPL%202019%20MI%20CSK%20Final" target="_blank">▶ WATCH 2019 HIGHLIGHTS</a>
+  </div>
+</div>
+
+<!-- 2020 -->
+<div class="card">
+  <h3>🏆 IPL CHAMPIONS 2020</h3>
+  <img src="./images/mi-2020.jpg" alt="Mumbai Indians 2020 Trophy">
+  <div class="info">
+    <h4>MI vs Delhi Capitals</h4>
+    <p>👑 Captain: Rohit Sharma</p>
+    <p>🏟️ Dubai International Cricket Stadium</p>
+    <p>🏆 Won by 5 Wickets</p>
+    <a class="watch" href="https://www.jiohotstar.com/search?query=IPL%202020%20MI%20DC%20Final" target="_blank">▶ WATCH 2020 HIGHLIGHTS</a>
+  </div>
+</div>
+
+</div>
+</section>
+
+<footer>
+  <h3>💙 ONE FAMILY - MUMBAI INDIANS 💙</h3>
+  <p>Five Times Champions Forever!</p>
+</footer>
+
+</body>
+</html>
