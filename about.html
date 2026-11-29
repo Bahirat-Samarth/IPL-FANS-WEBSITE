@@ -1,136 +1,227 @@
-<!DOCTYPE html>
-<html>
 
-<head>
-    <title>About Us - MI Fan Project</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial;
-            background: #0a1f44;
-            color: white;
-            line-height: 1.6;
-        }
+<section class="about-section" id="about">
 
-        header {
-            background: #002a7f;
-            padding: 20px;
-            text-align: center;
-            font-size: 30px;
-            border-bottom: 3px solid #efb21e;
-        }
+  <div class="about-container">
 
-        nav {
-            background: #021c4d;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            margin: 15px;
-            text-decoration: none;
-            font-size: 18px;
-        }
-
-        nav a:hover {
-            color: yellow;
-        }
-
-        .container {
-            width: 80%;
-            margin: 40px auto;
-            background: rgba(2, 28, 77, 0.5);
-            padding: 30px;
-            border-radius: 10px;
-            border-left: 5px solid #efb21e;
-        }
-
-        h2 {
-            color: #efb21e;
-            text-transform: uppercase;
-        }
-
-        .project-details {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .card {
-            background: #021c4d;
-            padding: 20px;
-            margin: 10px;
-            flex: 1;
-            min-width: 250px;
-            border: 1px solid #333;
-            text-align: center;
-        }
-
-        .card h3 {
-            margin-top: 0;
-            color: #efb21e;
-        }
-
-        footer {
-            background: #021c4d;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-        }
-        
-        .highlight {
-            color: #efb21e;
-            font-weight: bold;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        Mumbai Indians IPL Fan Website
-    </header>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="players.html">Players</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="matches.html">Matches</a>
-        <a href="about.html" style="color:yellow;">About Us</a>
-        
-    </nav>
-
-    <div class="container">
-        <h2>Our Mission</h2>
-        <p>
-            Welcome to the ultimate digital dugout! We are a group of passionate <span class="highlight">Computer Engineering Diploma students</span> who live and breathe cricket. This website was built as our 2nd Semester Final Project for <span class="highlight">Web Page Design (WPD)</span>.
-        </p>
-        <p>
-            Our goal was to combine our technical coding skills with our love for the 5-time champions, <span class="highlight">Mumbai Indians</span>. Whether you are looking for player stats, iconic victory moments in our gallery, or match schedules, we've designed this platform specifically for the Paltan!
-        </p>
-
-        <div class="project-details">
-            <div class="card">
-                <h3>The Tech</h3>
-                <p>Built using clean HTML5 and CSS3, focusing on a responsive and immersive user experience.</p>
-            </div>
-            <div class="card">
-                <h3>The Team</h3>
-                <p>Designed and developed by the future engineers of our Computer Department.</p>
-            </div>
-            <div class="card">
-                <h3>The Goal</h3>
-                <p>To secure an 'A' grade and celebrate the spirit of cricket!</p>
-            </div>
-        </div>
+    <div class="about-heading">
+      <span>THE CREATOR BEHIND THE WEBSITE</span>
+      <h1>ABOUT THE <b>CREATOR</b></h1>
+      <div class="gold-line"></div>
     </div>
 
-    <footer>
-        <p>IPL Fan Website | MSBTE 2nd Sem Project | Created by Samarth & Team</p>
-    </footer>
+    <div class="about-content">
 
-</body>
+      <div class="about-image">
+        <img src="images/samarth.jpg" alt="Samarth Bahirat">
+        <div class="image-label">
+          <span>WEBSITE CREATOR</span>
+          <h3>SAMARTH BAHIRAT</h3>
+        </div>
+      </div>
 
-</html>
+      <div class="about-details">
+
+        <span class="small-title">HELLO, WELCOME TO MY WEBSITE</span>
+
+        <h2>Passion for Cricket.<br>
+        Creativity through Technology.</h2>
+
+        <p>
+          I am Samarth Bahirat, a Computer Engineering student
+          with a strong interest in technology, web development
+          and cricket.
+        </p>
+
+        <p>
+          This website is created to celebrate the legacy,
+          achievements and unforgettable moments of Mumbai Indians.
+          It brings together my passion for cricket and my interest
+          in web development.
+        </p>
+
+        <p>
+          As a proud Mumbai Indians fan, I believe that this team
+          represents dedication, teamwork and the spirit of champions.
+        </p>
+
+        <div class="about-stats">
+          <div>
+            <h3>05</h3>
+            <span>IPL TITLES</span>
+          </div>
+          <div>
+            <h3>MI</h3>
+            <span>MY TEAM</span>
+          </div>
+          <div>
+            <h3>45</h3>
+            <span>FAVOURITE JERSEY</span>
+          </div>
+        </div>
+
+        <div class="about-sign">
+          <span>Created with passion by</span>
+          <h3>Samarth Bahirat</h3>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about-section {
+  background: linear-gradient(135deg,#00102e,#052c68);
+  color: white;
+  padding: 85px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.about-container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.about-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.about-heading span,
+.small-title {
+  color: #d8b65c;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.about-heading h1 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.about-heading b {
+  color: #e5bd55;
+}
+
+.gold-line {
+  width: 75px;
+  height: 3px;
+  background: #e5bd55;
+  margin: auto;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 0.85fr 1.4fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+  border: 2px solid #d8b65c;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+  background: #102f68;
+}
+
+.image-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent,#00102e);
+  padding: 35px 20px 20px;
+}
+
+.image-label span {
+  font-size: 11px;
+  color: #e5bd55;
+  letter-spacing: 2px;
+}
+
+.image-label h3 {
+  margin-bottom: 0;
+}
+
+.about-details h2 {
+  font-size: 32px;
+  line-height: 1.3;
+  margin: 18px 0;
+}
+
+.about-details p {
+  color: #d2dced;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.about-stats div {
+  border: 1px solid #b99545;
+  border-radius: 9px;
+  padding: 15px 8px;
+  text-align: center;
+  background: #ffffff0a;
+}
+
+.about-stats h3 {
+  color: #e5bd55;
+  font-size: 27px;
+  margin: 0 0 8px;
+}
+
+.about-stats span {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.about-sign {
+  border-left: 3px solid #e5bd55;
+  padding-left: 15px;
+  margin-top: 30px;
+}
+
+.about-sign span {
+  color: #b9c8df;
+  font-size: 13px;
+}
+
+.about-sign h3 {
+  color: #e5bd55;
+  margin-top: 7px;
+}
+
+@media(max-width:750px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-image img {
+    height: 350px;
+  }
+
+  .about-heading h1 {
+    font-size: 28px;
+  }
+
+  .about-details h2 {
+    font-size: 25px;
+  }
+}
+</style>
