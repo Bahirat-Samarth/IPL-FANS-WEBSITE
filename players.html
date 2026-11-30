@@ -4,527 +4,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mumbai Indians - Players</title>
+<title>Mumbai Indians Photo Gallery</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #061a40;
-  color: white;
+body{
+  background:#06152d;
+  color:white;
+  font-family:Arial,sans-serif;
 }
-
-header {
-  background: #002b70;
-  text-align: center;
-  padding: 28px 12px;
-  border-bottom: 3px solid gold;
+header{
+  background:#004ba0;
+  padding:25px;
+  text-align:center;
 }
-
-header h1 {
-  color: gold;
-  font-size: 30px;
-  margin: 0;
+header h1{
+  color:#ffcc00;
 }
-
-header p {
-  letter-spacing: 2px;
+nav{
+  background:#002d60;
+  padding:15px;
+  text-align:center;
 }
-
-nav {
-  background: #001f55;
-  text-align: center;
-  padding: 15px;
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:10px;
+  font-weight:bold;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 12px;
+nav a:hover{
+  color:#ffcc00;
 }
-
-nav a:hover {
-  color: gold;
+.container{
+  padding:35px 6%;
 }
-
-.search-box {
-  text-align: center;
-  padding: 25px 12px;
+h2{
+  text-align:center;
+  color:#ffcc00;
+  margin-bottom:30px;
 }
-
-.search-box input {
-  width: 90%;
-  max-width: 450px;
-  padding: 14px;
-  border-radius: 8px;
-  border: 2px solid gold;
-  font-size: 16px;
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:22px;
 }
-
-.heading {
-  text-align: center;
-  color: gold;
-  margin-top: 20px;
+.gallery-card{
+  background:#102748;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #31547d;
 }
-
-.player-container {
-  max-width: 1250px;
-  margin: auto;
-  padding: 20px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
+.gallery-card img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  display:block;
+  border-radius:8px;
 }
-
-.card {
-  background: #123575;
-  border: 1px solid #d9b52c;
-  border-radius: 12px;
-  overflow: hidden;
-  text-align: center;
-  transition: 0.3s;
+.gallery-card p{
+  text-align:center;
+  padding:12px 5px 5px;
+  font-weight:bold;
 }
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 20px #0008;
+footer{
+  background:#001a38;
+  text-align:center;
+  padding:22px;
+  margin-top:40px;
+  color:#ddd;
 }
-
-.card img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  background: #0b2558;
-  display: block;
-}
-
-.card h3 {
-  color: gold;
-  font-size: 19px;
-  margin: 14px 8px;
-}
-
-.card p {
-  padding: 0 14px 16px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.ability {
-  color: #ffdf65;
-  font-weight: bold;
-}
-
-footer {
-  background: #002b70;
-  text-align: center;
-  padding: 22px;
-  color: gold;
-  margin-top: 30px;
-}
-
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>🏆 MUMBAI INDIANS</h1>
-  <p>THE CHAMPIONS PLAYER COLLECTION</p>
+  <h1>MUMBAI INDIANS</h1>
+  <p>One Family. One Team.</p>
 </header>
 
 <nav>
   <a href="index.html">Home</a>
   <a href="matches.html">Matches</a>
-  <a href="players.html">Players</a>
+  <a href="player.html">Players</a>
   <a href="gallery.html">Gallery</a>
   <a href="about.html">About</a>
 </nav>
 
-<div class="search-box">
-  <input type="text" id="search"
-  placeholder="Search Mumbai Indians Player..."
-  onkeyup="searchPlayers()">
+<div class="container">
+
+<h2>MUMBAI INDIANS PHOTO GALLERY</h2>
+
+<div class="gallery">
+
+  <div class="gallery-card">
+    <img src="https://i.ytimg.com/vi/7NDOSnVX8iI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDfHkB51IBFtPRM5H1xo265U4UPow"
+    alt="Mumbai Indians Image">
+    <p>Mumbai Indians Moment 1</p>
+  </div>
+
+  <div class="gallery-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbx4ywK2Bl1vM7ya3n_RyG7kNtQc37hdT11w&s"
+    alt="Mumbai Indians Image">
+    <p>Mumbai Indians Moment 2</p>
+  </div>
+
+  <div class="gallery-card">
+    <img src="https://www.mumbaiindians.com/static-assets/images/cssimages/2013-IPL.jpg"
+    alt="Mumbai Indians 2013">
+    <p>IPL Champions 2013</p>
+  </div>
+
+  <div class="gallery-card">
+    <img src="https://m.media-amazon.com/images/I/91tVGPUFJoS._AC_UF894,1000_QL80_.jpg"
+    alt="Mumbai Indians Image">
+    <p>Mumbai Indians Moment 4</p>
+  </div>
+
+  <div class="gallery-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR68G7bDQ7CD1qihTEyUSwr_ZROjtP2T-p4EA&s"
+    alt="Mumbai Indians Image">
+    <p>Mumbai Indians Moment 5</p>
+  </div>
+
+  <div class="gallery-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOT_yQ3hJlcJmiOj9cBQ62CJVMcGyRqpkp5g&s"
+    alt="Mumbai Indians Image">
+    <p>Mumbai Indians Moment 6</p>
+  </div>
+
 </div>
-
-<h2 class="heading">💙 MUMBAI INDIANS PLAYERS</h2>
-<p style="text-align:center">
-  Explore the players, their skills and cricket abilities
-</p>
-
-<div class="player-container" id="players">
-
-<img src="https://i.ytimg.com/vi/7NDOSnVX8iI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDfHkB51IBFtPRM5H1xo265U4UPow">
-
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbx4ywK2Bl1vM7ya3n_RyG7kNtQc37hdT11w&s">
-
-<img src="https://www.mumbaiindians.com/static-assets/images/cssimages/2013-IPL.jpg">
-
-<img src="https://m.media-amazon.com/images/I/91tVGPUFJoS._AC_UF894,1000_QL80_.jpg">
-
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR68G7bDQ7CD1qihTEyUSwr_ZROjtP2T-p4EA&s">
-
-<img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOT_yQ3hJlcJmiOj9cBQ62CJVMcGyRqpkp5g&s">
-
-
-<!-- 3 -->
-<div class="card">
-<img src="./player/suryakumar.jpg" alt="Suryakumar Yadav">
-<h3>Suryakumar Yadav</h3>
-<p><span class="ability">Ability:</span> 360 Degree Batting, Innovative Shots.</p>
-</div>
-
-<!-- 4 -->
-<div class="card">
-<img src="./player/hardik.jpg" alt="Hardik Pandya">
-<h3>Hardik Pandya</h3>
-<p><span class="ability">Ability:</span> All-Rounder, Power Hitting, Medium Pace.</p>
-</div>
-
-<!-- 5 -->
-<div class="card">
-<img src="./player/tilak.jpg" alt="Tilak Varma">
-<h3>Tilak Varma</h3>
-<p><span class="ability">Ability:</span> Middle Order Batting, Spin Playing.</p>
-</div>
-
-<!-- 6 -->
-<div class="card">
-<img src="./player/ishan.jpg" alt="Ishan Kishan">
-<h3>Ishan Kishan</h3>
-<p><span class="ability">Ability:</span> Wicketkeeping, Aggressive Batting.</p>
-</div>
-
-<!-- 7 -->
-<div class="card">
-<img src="./player/pollard.jpg" alt="Kieron Pollard">
-<h3>Kieron Pollard</h3>
-<p><span class="ability">Ability:</span> Power Hitting, All-Rounder, Finishing.</p>
-</div>
-
-<!-- 8 -->
-<div class="card">
-<img src="./player/malinga.jpg" alt="Lasith Malinga">
-<h3>Lasith Malinga</h3>
-<p><span class="ability">Ability:</span> Fast Bowling, Yorkers, Death Over Specialist.</p>
-</div>
-
-<!-- 9 -->
-<div class="card">
-<img src="./player/harbhajan.jpg" alt="Harbhajan Singh">
-<h3>Harbhajan Singh</h3>
-<p><span class="ability">Ability:</span> Off Spin Bowling, Experienced Bowler.</p>
-</div>
-
-<!-- 10 -->
-<div class="card">
-<img src="./player/sachin.jpg" alt="Sachin Tendulkar">
-<h3>Sachin Tendulkar</h3>
-<p><span class="ability">Ability:</span> Batting Legend, Technique, Leadership.</p>
-</div>
-
-<!-- 11 -->
-<div class="card">
-<img src="./player/rayudu.jpg" alt="Ambati Rayudu">
-<h3>Ambati Rayudu</h3>
-<p><span class="ability">Ability:</span> Middle Order Batting, Finishing.</p>
-</div>
-
-<!-- 12 -->
-<div class="card">
-<img src="./player/dhawan.jpg" alt="Shikhar Dhawan">
-<h3>Shikhar Dhawan</h3>
-<p><span class="ability">Ability:</span> Opening Batting, Timing, Stroke Play.</p>
-</div>
-
-<!-- 13 -->
-<div class="card">
-<img src="./player/simmons.jpg" alt="Lendl Simmons">
-<h3>Lendl Simmons</h3>
-<p><span class="ability">Ability:</span> Opening Batting, Power Hitting.</p>
-</div>
-
-<!-- 14 -->
-<div class="card">
-<img src="./player/mcclenaghan.jpg" alt="Mitchell McClenaghan">
-<h3>Mitchell McClenaghan</h3>
-<p><span class="ability">Ability:</span> Left Arm Fast Bowling, Wickets.</p>
-</div>
-
-<!-- 15 -->
-<div class="card">
-<img src="./player/boult.jpg" alt="Trent Boult">
-<h3>Trent Boult</h3>
-<p><span class="ability">Ability:</span> Swing Bowling, New Ball Specialist.</p>
-</div>
-
-<!-- 16 -->
-<div class="card">
-<img src="./player/dekock.jpg" alt="Quinton de Kock">
-<h3>Quinton de Kock</h3>
-<p><span class="ability">Ability:</span> Wicketkeeper, Aggressive Opening.</p>
-</div>
-
-<!-- 17 -->
-<div class="card">
-<img src="./player/krunal.jpg" alt="Krunal Pandya">
-<h3>Krunal Pandya</h3>
-<p><span class="ability">Ability:</span> Spin Bowling, Batting All-Rounder.</p>
-</div>
-
-<!-- 18 -->
-<div class="card">
-<img src="./player/nehal.jpg" alt="Nehal Wadhera">
-<h3>Nehal Wadhera</h3>
-<p><span class="ability">Ability:</span> Middle Order Batting, Power Hitting.</p>
-</div>
-
-<!-- 19 -->
-<div class="card">
-<img src="./player/tim.jpg" alt="Tim David">
-<h3>Tim David</h3>
-<p><span class="ability">Ability:</span> Finisher, Big Hitting.</p>
-</div>
-
-<!-- 20 -->
-<div class="card">
-<img src="./player/akash.jpg" alt="Akash Madhwal">
-<h3>Akash Madhwal</h3>
-<p><span class="ability">Ability:</span> Fast Bowling, Accurate Yorkers.</p>
-</div>
-
-<!-- 21 -->
-<div class="card">
-<img src="./player/piyush.jpg" alt="Piyush Chawla">
-<h3>Piyush Chawla</h3>
-<p><span class="ability">Ability:</span> Leg Spin Bowling, Variations.</p>
-</div>
-
-<!-- 22 -->
-<div class="card">
-<img src="./player/rahul.jpg" alt="Rahul Chahar">
-<h3>Rahul Chahar</h3>
-<p><span class="ability">Ability:</span> Leg Spin Bowling, Middle Overs.</p>
-</div>
-
-<!-- 23 -->
-<div class="card">
-<img src="./player/malinga.jpg" alt="Lasith Malinga">
-<h3>Lasith Malinga</h3>
-<p><span class="ability">Ability:</span> Yorker Specialist, Fast Bowling.</p>
-</div>
-
-<!-- 24 -->
-<div class="card">
-<img src="./player/johnson.jpg" alt="Mitchell Johnson">
-<h3>Mitchell Johnson</h3>
-<p><span class="ability">Ability:</span> Left Arm Fast Bowling.</p>
-</div>
-
-<!-- 25 -->
-<div class="card">
-<img src="./player/anderson.jpg" alt="Corey Anderson">
-<h3>Corey Anderson</h3>
-<p><span class="ability">Ability:</span> Batting All-Rounder, Fast Bowling.</p>
-</div>
-
-<!-- 26 -->
-<div class="card">
-<img src="./player/smith.jpg" alt="Dwayne Smith">
-<h3>Dwayne Smith</h3>
-<p><span class="ability">Ability:</span> Opening Batting, Power Hitting.</p>
-</div>
-
-<!-- 27 -->
-<div class="card">
-<img src="./player/franklin.jpg" alt="James Franklin">
-<h3>James Franklin</h3>
-<p><span class="ability">Ability:</span> Batting All-Rounder, Medium Pace.</p>
-</div>
-
-<!-- 28 -->
-<div class="card">
-<img src="./player/symonds.jpg" alt="Andrew Symonds">
-<h3>Andrew Symonds</h3>
-<p><span class="ability">Ability:</span> Power Hitting, Off Spin, Fielding.</p>
-</div>
-
-<!-- 29 -->
-<div class="card">
-<img src="./player/jayasuriya.jpg" alt="Sanath Jayasuriya">
-<h3>Sanath Jayasuriya</h3>
-<p><span class="ability">Ability:</span> Explosive Opening, Left Arm Spin.</p>
-</div>
-
-<!-- 30 -->
-<div class="card">
-<img src="./player/pollock.jpg" alt="Shaun Pollock">
-<h3>Shaun Pollock</h3>
-<p><span class="ability">Ability:</span> Bowling All-Rounder, Accuracy.</p>
-</div>
-
-<!-- 31 -->
-<div class="card">
-<img src="./player/ronchi.jpg" alt="Luke Ronchi">
-<h3>Luke Ronchi</h3>
-<p><span class="ability">Ability:</span> Wicketkeeping, Aggressive Batting.</p>
-</div>
-
-<!-- 32 -->
-<div class="card">
-<img src="./player/tare.jpg" alt="Aditya Tare">
-<h3>Aditya Tare</h3>
-<p><span class="ability">Ability:</span> Wicketkeeping, Middle Order Batting.</p>
-</div>
-
-<!-- 33 -->
-<div class="card">
-<img src="./player/tendulkar.jpg" alt="Arjun Tendulkar">
-<h3>Arjun Tendulkar</h3>
-<p><span class="ability">Ability:</span> Left Arm Fast Bowling, Lower Order Batting.</p>
-</div>
-
-<!-- 34 -->
-<div class="card">
-<img src="./player/dhawal.jpg" alt="Dhawal Kulkarni">
-<h3>Dhawal Kulkarni</h3>
-<p><span class="ability">Ability:</span> Right Arm Fast Medium Bowling.</p>
-</div>
-
-<!-- 35 -->
-<div class="card">
-<img src="./player/munaf.jpg" alt="Munaf Patel">
-<h3>Munaf Patel</h3>
-<p><span class="ability">Ability:</span> Fast Medium Bowling, Accuracy.</p>
-</div>
-
-<!-- 36 -->
-<div class="card">
-<img src="./player/zaheer.jpg" alt="Zaheer Khan">
-<h3>Zaheer Khan</h3>
-<p><span class="ability">Ability:</span> Left Arm Fast Bowling, Swing.</p>
-</div>
-
-<!-- 37 -->
-<div class="card">
-<img src="./player/karn.jpg" alt="Karn Sharma">
-<h3>Karn Sharma</h3>
-<p><span class="ability">Ability:</span> Leg Spin Bowling, Lower Order Batting.</p>
-</div>
-
-<!-- 38 -->
-<div class="card">
-<img src="./player/markande.jpg" alt="Mayank Markande">
-<h3>Mayank Markande</h3>
-<p><span class="ability">Ability:</span> Leg Spin Bowling, Variations.</p>
-</div>
-
-<!-- 39 -->
-<div class="card">
-<img src="./player/jayant.jpg" alt="Jayant Yadav">
-<h3>Jayant Yadav</h3>
-<p><span class="ability">Ability:</span> Off Spin Bowling, Lower Order Batting.</p>
-</div>
-
-<!-- 40 -->
-<div class="card">
-<img src="./player/gopal.jpg" alt="Shreyas Gopal">
-<h3>Shreyas Gopal</h3>
-<p><span class="ability">Ability:</span> Leg Spin Bowling, All-Round Skills.</p>
-</div>
-
-<!-- 41 -->
-<div class="card">
-<img src="./player/chawla.jpg" alt="Saurabh Tiwary">
-<h3>Saurabh Tiwary</h3>
-<p><span class="ability">Ability:</span> Left Handed Middle Order Batting.</p>
-</div>
-
-<!-- 42 -->
-<div class="card">
-<img src="./player/ben.jpg" alt="Ben Cutting">
-<h3>Ben Cutting</h3>
-<p><span class="ability">Ability:</span> Power Hitting, Fast Medium Bowling.</p>
-</div>
-
-<!-- 43 -->
-<div class="card">
-<img src="./player/nathan.jpg" alt="Nathan Coulter-Nile">
-<h3>Nathan Coulter-Nile</h3>
-<p><span class="ability">Ability:</span> Fast Bowling, Useful Batting.</p>
-</div>
-
-<!-- 44 -->
-<div class="card">
-<img src="./player/chris.jpg" alt="Chris Lynn">
-<h3>Chris Lynn</h3>
-<p><span class="ability">Ability:</span> Aggressive Opening, Six Hitting.</p>
-</div>
-
-<!-- 45 -->
-<div class="card">
-<img src="./player/jofra.jpg" alt="Jofra Archer">
-<h3>Jofra Archer</h3>
-<p><span class="ability">Ability:</span> Express Pace, Fast Bowling.</p>
-</div>
-
-<!-- 46 -->
-<div class="card">
-<img src="./player/ishan.jpg" alt="Robin Minz">
-<h3>Robin Minz</h3>
-<p><span class="ability">Ability:</span> Wicketkeeping, Aggressive Batting.</p>
-</div>
-
-<!-- 47 -->
-<div class="card">
-<img src="./player/sky.jpg" alt="Suryakumar Yadav">
-<h3>Suryakumar Yadav</h3>
-<p><span class="ability">Ability:</span> Innovative Batting, 360 Degree Shots.</p>
-</div>
-
-<!-- 48 -->
-<div class="card">
-<img src="./player/roh.jpg" alt="Rohit Sharma">
-<h3>Rohit Sharma</h3>
-<p><span class="ability">Ability:</span> Timing, Pull Shot, Opening Batting.</p>
-</div>
-
-<!-- 49 -->
-<div class="card">
-<img src="./player/ishan.jpg" alt="Ishan Kishan">
-<h3>Ishan Kishan</h3>
-<p><span class="ability">Ability:</span> Wicketkeeping, Explosive Batting.</p>
-</div>
-
-<!-- 50 -->
-<div class="card">
-<img src="./player/hardik.jpg" alt="Hardik Pandya">
-<h3>Hardik Pandya</h3>
-<p><span class="ability">Ability:</span> All-Round Skills, Finishing, Bowling.</p>
-</div>
-
 </div>
 
 <footer>
-<h3>💙 ONE FAMILY - MUMBAI INDIANS 💙</h3>
-<p>Created by Samarth | MI Fan Website</p>
+  © 2026 MI FAN ZONE | Unofficial Fan Website
 </footer>
-
-<script>
-function searchPlayers() {
-  let input = document.getElementById("search").value.toLowerCase();
-  let cards = document.querySelectorAll(".card");
-
-  cards.forEach(function(card) {
-    let name = card.innerText.toLowerCase();
-    card.style.display = name.includes(input) ? "" : "none";
-  });
-}
-</script>
 
 </body>
 </html>
