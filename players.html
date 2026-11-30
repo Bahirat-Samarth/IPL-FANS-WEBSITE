@@ -1,148 +1,146 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mumbai Indians Photo Gallery</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mumbai Indians Players – Samarth IPL</title>
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-body{
-  background:#06152d;
-  color:white;
-  font-family:Arial,sans-serif;
-}
-header{
-  background:#004ba0;
-  padding:25px;
-  text-align:center;
-}
-header h1{
-  color:#ffcc00;
-}
-nav{
-  background:#002d60;
-  padding:15px;
-  text-align:center;
-}
-nav a{
-  color:white;
-  text-decoration:none;
-  margin:10px;
-  font-weight:bold;
-}
-nav a:hover{
-  color:#ffcc00;
-}
-.container{
-  padding:35px 6%;
-}
-h2{
-  text-align:center;
-  color:#ffcc00;
-  margin-bottom:30px;
-}
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:22px;
-}
-.gallery-card{
-  background:#102748;
-  padding:12px;
-  border-radius:12px;
-  border:1px solid #31547d;
-}
-.gallery-card img{
-  width:100%;
-  height:230px;
-  object-fit:cover;
-  display:block;
-  border-radius:8px;
-}
-.gallery-card p{
-  text-align:center;
-  padding:12px 5px 5px;
-  font-weight:bold;
-}
-footer{
-  background:#001a38;
-  text-align:center;
-  padding:22px;
-  margin-top:40px;
-  color:#ddd;
-}
+  :root { --blue:#004ba0; --gold:#d1ab3e; --bg:#f3f6fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial,sans-serif; background:var(--bg); color:#1b1b1b; }
+  header { background:linear-gradient(135deg,var(--blue),#0a2a66); color:#fff; text-align:center; padding:28px 16px; }
+  header h1 { margin:0 0 6px; }
+  header p { margin:0; color:var(--gold); }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; padding:18px 12px; }
+  .controls input, .controls select { padding:10px 14px; border:1px solid #bcc7da; border-radius:8px; font-size:15px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:18px; padding:0 18px 40px; max-width:1200px; margin:auto; }
+  .card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,.12); text-align:center; transition:transform .2s; }
+  .card:hover { transform:translateY(-5px); }
+  .card img, .avatar { width:100%; height:230px; object-fit:cover; display:block; }
+  .avatar { display:flex; align-items:center; justify-content:center; font-size:56px; font-weight:bold; color:#fff; background:linear-gradient(135deg,var(--blue),#3b82f6); }
+  .info { padding:12px; }
+  .info h3 { margin:0 0 6px; font-size:17px; }
+  .role { display:inline-block; background:var(--gold); color:#222; padding:3px 10px; border-radius:20px; font-size:13px; }
+  .era { margin-top:6px; font-size:12px; color:#666; }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>MUMBAI INDIANS</h1>
-  <p>One Family. One Team.</p>
+  <h1>Mumbai Indians – Players</h1>
+  <p>Samarth IPL</p>
 </header>
 
-<nav>
-  <a href="index.html">Home</a>
-  <a href="matches.html">Matches</a>
-  <a href="player.html">Players</a>
-  <a href="gallery.html">Gallery</a>
-  <a href="about.html">About</a>
-</nav>
-
-<div class="container">
-
-<h2>MUMBAI INDIANS PHOTO GALLERY</h2>
-
-<div class="gallery">
-
-  <div class="gallery-card">
-    <img src="https://i.ytimg.com/vi/7NDOSnVX8iI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDfHkB51IBFtPRM5H1xo265U4UPow"
-    alt="Mumbai Indians Image">
-    <p>Mumbai Indians Moment 1</p>
-  </div>
-
-  <div class="gallery-card">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbx4ywK2Bl1vM7ya3n_RyG7kNtQc37hdT11w&s"
-    alt="Mumbai Indians Image">
-    <p>Mumbai Indians Moment 2</p>
-  </div>
-
-  <div class="gallery-card">
-    <img src="https://www.mumbaiindians.com/static-assets/images/cssimages/2013-IPL.jpg"
-    alt="Mumbai Indians 2013">
-    <p>IPL Champions 2013</p>
-  </div>
-
-  <div class="gallery-card">
-    <img src="https://m.media-amazon.com/images/I/91tVGPUFJoS._AC_UF894,1000_QL80_.jpg"
-    alt="Mumbai Indians Image">
-    <p>Mumbai Indians Moment 4</p>
-  </div>
-
-  <div class="gallery-card">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR68G7bDQ7CD1qihTEyUSwr_ZROjtP2T-p4EA&s"
-    alt="Mumbai Indians Image">
-    <p>Mumbai Indians Moment 5</p>
-  </div>
-
-  <div class="gallery-card">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOT_yQ3hJlcJmiOj9cBQ62CJVMcGyRqpkp5g&s"
-    alt="Mumbai Indians Image">
-    <p>Mumbai Indians Moment 6</p>
-  </div>
-
-</div>
+<div class="controls">
+  <input id="search" type="text" placeholder="प्लेयर का नाम खोजो...">
+  <select id="roleFilter">
+    <option value="">सभी Roles</option>
+    <option>Batter</option>
+    <option>Wicketkeeper-Batter</option>
+    <option>All-rounder</option>
+    <option>Fast Bowler</option>
+    <option>Spinner</option>
+  </select>
 </div>
 
-<footer>
-  © 2026 MI FAN ZONE | Unofficial Fan Website
-</footer>
+<div class="grid" id="grid"></div>
 
+<script>
+// type: "Current/Recent" ya "Past" – apne hisaab se badal sakte ho
+const players = [
+  { name:"Rohit Sharma", role:"Batter", note:"Opener, ex-captain" },
+  { name:"Hardik Pandya", role:"All-rounder", note:"Captain" },
+  { name:"Jasprit Bumrah", role:"Fast Bowler", note:"Death-over specialist" },
+  { name:"Suryakumar Yadav", role:"Batter", note:"Middle-order, 360° player" },
+  { name:"Tilak Varma", role:"Batter", note:"Middle-order" },
+  { name:"Ishan Kishan", role:"Wicketkeeper-Batter", note:"Past player" },
+  { name:"Trent Boult", role:"Fast Bowler", note:"Left-arm swing bowler" },
+  { name:"Deepak Chahar", role:"Fast Bowler", note:"Powerplay bowler" },
+  { name:"Ryan Rickelton", role:"Wicketkeeper-Batter", note:"Opener" },
+  { name:"Mitchell Santner", role:"All-rounder", note:"Spin all-rounder" },
+  { name:"Will Jacks", role:"All-rounder", note:"Batting all-rounder" },
+  { name:"Quinton de Kock", role:"Wicketkeeper-Batter", note:"Past player" },
+  { name:"Kieron Pollard", role:"All-rounder", note:"Finisher, ex-captain" },
+  { name:"Lasith Malinga", role:"Fast Bowler", note:"Legend, yorker specialist" },
+  { name:"Harbhajan Singh", role:"Spinner", note:"Legend, off-spinner" },
+  { name:"Krunal Pandya", role:"All-rounder", note:"Past player" },
+  { name:"Tim David", role:"Batter", note:"Finisher" },
+  { name:"Dewald Brevis", role:"Batter", note:"Young batter" },
+  { name:"Naman Dhir", role:"All-rounder", note:"Middle-order" },
+  { name:"Robin Minz", role:"Wicketkeeper-Batter", note:"Young keeper-batter" },
+  { name:"Corbin Bosch", role:"All-rounder", note:"Pace all-rounder" },
+  { name:"Ashwani Kumar", role:"Fast Bowler", note:"Left-arm pacer" },
+  { name:"Vignesh Puthur", role:"Spinner", note:"Left-arm wrist spinner" },
+  { name:"Karn Sharma", role:"Spinner", note:"Leg-spinner" },
+  { name:"Piyush Chawla", role:"Spinner", note:"Leg-spinner" },
+  { name:"Rahul Chahar", role:"Spinner", note:"Leg-spinner" },
+  { name:"Jofra Archer", role:"Fast Bowler", note:"Past player" },
+  { name:"Tim Southee", role:"Fast Bowler", note:"Past player" },
+  { name:"Jason Behrendorff", role:"Fast Bowler", note:"Left-arm pacer" },
+  { name:"Akash Madhwal", role:"Fast Bowler", note:"Pace bowler" },
+  { name:"Arjun Tendulkar", role:"All-rounder", note:"Bowling all-rounder" },
+  { name:"Sachin Tendulkar", role:"Batter", note:"Legend, ex-captain" },
+  { name:"Ambati Rayudu", role:"Batter", note:"Middle-order, past player" },
+  { name:"Parthiv Patel", role:"Wicketkeeper-Batter", note:"Past player" },
+  { name:"Lendl Simmons", role:"Batter", note:"Opener, past player" },
+  { name:"Mitchell McClenaghan", role:"Fast Bowler", note:"Left-arm pacer" },
+  { name:"Dwayne Bravo", role:"All-rounder", note:"Past player" },
+  { name:"Ricky Ponting", role:"Batter", note:"Ex-captain (2013)" },
+  { name:"Mitchell Johnson", role:"Fast Bowler", note:"Past player" },
+  { name:"Nathan Coulter-Nile", role:"Fast Bowler", note:"Past player" },
+  { name:"Cameron Green", role:"All-rounder", note:"Past player" },
+  { name:"Nehal Wadhera", role:"Batter", note:"Middle-order" },
+  { name:"Hrithik Shokeen", role:"All-rounder", note:"Spin all-rounder" },
+  { name:"Tristan Stubbs", role:"Batter", note:"Past player" },
+  { name:"Gerald Coetzee", role:"Fast Bowler", note:"Past player" },
+  { name:"Romario Shepherd", role:"All-rounder", note:"Past player" },
+  { name:"Shreyas Gopal", role:"Spinner", note:"Leg-spinner" },
+  { name:"Reece Topley", role:"Fast Bowler", note:"Left-arm pacer" },
+  { name:"Allah Ghazanfar", role:"Spinner", note:"Afghan mystery spinner" },
+  { name:"Siddhesh Lad", role:"Batter", note:"Domestic Mumbai batter" }
+];
+
+const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const initials = n => n.split(" ").map(w => w[0]).slice(0,2).join("");
+
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const roleFilter = document.getElementById("roleFilter");
+
+function render() {
+  const q = search.value.toLowerCase();
+  const r = roleFilter.value;
+  grid.innerHTML = "";
+  players
+    .filter(p => p.name.toLowerCase().includes(q) && (!r || p.role === r))
+    .forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const img = document.createElement("img");
+      img.src = `images/${slug(p.name)}.jpg`;
+      img.alt = p.name;
+      img.onerror = () => {               // photo na mile to avatar dikhao
+        const av = document.createElement("div");
+        av.className = "avatar";
+        av.textContent = initials(p.name);
+        img.replaceWith(av);
+      };
+
+      const info = document.createElement("div");
+      info.className = "info";
+      info.innerHTML = `<h3>${p.name}</h3>
+        <span class="role">${p.role}</span>
+        <div class="era">${p.note}</div>`;
+
+      card.append(img, info);
+      grid.appendChild(card);
+    });
+}
+
+search.addEventListener("input", render);
+roleFilter.addEventListener("change", render);
+render();
+</script>
 </body>
 </html>
