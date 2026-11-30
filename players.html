@@ -16,12 +16,10 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:18px; padding:0 18px 30px; max-width:1200px; margin:auto; }
   .card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,.12); text-align:center; transition:transform .2s; }
   .card:hover { transform:translateY(-5px); }
-  .photo { width:100%; height:250px; overflow:hidden; position:relative;
-           background:radial-gradient(circle at 50% 30%, #1f6fd1, var(--dark));
-           display:flex; align-items:center; justify-content:center; }
-  .photo::before { content:"MI"; position:absolute; top:10px; right:12px; color:var(--gold); font-weight:bold; font-size:18px; letter-spacing:1px; }
+  .photo { width:100%; height:250px; overflow:hidden; position:relative; background:radial-gradient(circle at 50% 30%, #1f6fd1, var(--dark)); display:flex; align-items:center; justify-content:center; }
+  .photo::before { content:"MI"; position:absolute; top:10px; right:12px; color:var(--gold); font-weight:bold; font-size:18px; z-index:2; }
   .photo .ini { color:#fff; font-size:60px; font-weight:bold; border:4px solid var(--gold); border-radius:50%; width:120px; height:120px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.08); }
-  .photo img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; position:absolute; inset:0; background:#fff; }
+  .photo img { width:100%; height:100%; object-fit:cover; object-position:top; position:absolute; inset:0; background:#fff; }
   .info { padding:12px; }
   .info h3 { margin:0 0 6px; font-size:17px; }
   .role { display:inline-block; background:var(--gold); color:#222; padding:3px 10px; border-radius:20px; font-size:13px; }
@@ -53,9 +51,9 @@
 
 <script>
 /*
- Har player me optional fields:
-   img:  "images/naam.jpg"  ya koi bhi direct image link  (sabse pehle yahi try hoga)
-   wiki: "Wikipedia Page Title"  (agar galat/missing photo aaye)
+ Optional fields:
+   img:  "images/naam.jpg" ya koi direct image link -> sabse pehle yahi use hoga (100% sahi photo ka tareeka)
+   wiki: Wikipedia page ka exact title (galat/missing photo ho to)
 */
 const players = [
   { name:"Rohit Sharma", role:"Batter", note:"Opener, ex-captain" },
@@ -74,7 +72,7 @@ const players = [
   { name:"Lasith Malinga", role:"Fast Bowler", note:"Legend, yorker specialist" },
   { name:"Harbhajan Singh", role:"Spinner", note:"Legend, off-spinner" },
   { name:"Krunal Pandya", role:"All-rounder", note:"Past player" },
-  { name:"Tim David", wiki:"Tim David (cricketer)", role:"Batter", note:"Finisher" },
+  { name:"Tim David", role:"Batter", note:"Finisher" },
   { name:"Dewald Brevis", role:"Batter", note:"Young batter" },
   { name:"Naman Dhir", role:"All-rounder", note:"Middle-order" },
   { name:"Robin Minz", role:"Wicketkeeper-Batter", note:"Young keeper-batter" },
@@ -112,11 +110,7 @@ const players = [
 
 const initials = n => n.split(" ").map(w => w[0]).slice(0,2).join("");
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
-const API = "https://en.wikipedia.org/w/api.php?format=json&origin=*";
 
-const getJSON = async u => { try { const r = await fetch(u); return await r.json(); } catch(e){ return null; } };
-
-// Image sach me load hota hai ya nahi, check karta hai
 const canLoad = src => new Promise(res => {
   if (!src) return res(false);
   const i = new Image();
@@ -125,42 +119,29 @@ const canLoad = src => new Promise(res => {
   i.src = src;
 });
 
-// 2) Wikipedia ka seedha page
-async function wikiDirect(title) {
-  const d = await getJSON("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g,"_")));
-  return d && d.thumbnail ? d.thumbnail.source : null;
-}
-// 3/4) Wikipedia search (top 3 results me se pehli jisme photo ho)
-async function wikiSearch(q) {
-  const d = await getJSON(API + "&action=query&generator=search&gsrlimit=3&prop=pageimages&piprop=thumbnail&pithumbsize=500&gsrsearch=" + encodeURIComponent(q));
-  if (!d || !d.query) return null;
-  const pages = Object.values(d.query.pages).sort((a,b) => a.index - b.index);
-  const hit = pages.find(p => p.thumbnail);
-  return hit ? hit.thumbnail.source : null;
-}
-// 5) Wikimedia Commons search
-async function commonsSearch(q) {
-  const d = await getJSON("https://commons.wikimedia.org/w/api.php?format=json&origin=*&action=query&generator=search&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=500&gsrsearch=" + encodeURIComponent(q));
-  if (!d || !d.query) return null;
-  const pages = Object.values(d.query.pages).sort((a,b) => a.index - b.index);
-  for (const p of pages) {
-    const u = p.imageinfo && p.imageinfo[0] && p.imageinfo[0].thumburl;
-    if (u && /\.(jpe?g|png)/i.test(u)) return u;
-  }
-  return null;
+// Wikipedia page se photo, par sirf tab jab page kisi cricketer ka ho
+async function wikiPhoto(title) {
+  try {
+    const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g,"_")) + "?redirect=true");
+    if (!r.ok) return null;
+    const d = await r.json();
+    if (d.type === "disambiguation") return null;
+    const text = ((d.description || "") + " " + (d.extract || "")).toLowerCase();
+    if (!text.includes("cricket")) return null;          // cricketer nahi -> galat page, skip
+    return d.thumbnail ? d.thumbnail.source : null;
+  } catch (e) { return null; }
 }
 
 async function findPhoto(p) {
-  const tries = [
-    async () => p.img,                                   // 1) tumhari di hui image
-    async () => "images/" + slug(p.name) + ".jpg",       //    ya images/ folder wali
-    () => wikiDirect(p.wiki || p.name),                  // 2) Wikipedia direct
-    () => wikiSearch(p.name + " cricketer"),             // 3) search
-    () => wikiSearch(p.name + " IPL Mumbai Indians"),    // 4) search
-    () => commonsSearch(p.name + " cricket")             // 5) Commons
+  const sources = [
+    async () => p.img,
+    async () => "images/" + slug(p.name) + ".jpg",
+    () => wikiPhoto(p.wiki || p.name),
+    () => wikiPhoto(p.name + " (cricketer)"),
+    () => wikiPhoto(p.name + " (cricketer, born " + "")   // placeholder, safe fail
   ];
-  for (const t of tries) {
-    const src = await t();
+  for (const s of sources) {
+    const src = await s();
     if (await canLoad(src)) return src;
   }
   return null;
