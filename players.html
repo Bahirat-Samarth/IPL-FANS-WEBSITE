@@ -13,15 +13,16 @@
   header p { margin:0; color:var(--gold); }
   .controls { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; padding:18px 12px; }
   .controls input, .controls select { padding:10px 14px; border:1px solid #bcc7da; border-radius:8px; font-size:15px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:18px; padding:0 18px 40px; max-width:1200px; margin:auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:18px; padding:0 18px 30px; max-width:1200px; margin:auto; }
   .card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,.12); text-align:center; transition:transform .2s; }
   .card:hover { transform:translateY(-5px); }
-  .card img, .avatar { width:100%; height:230px; object-fit:cover; display:block; }
-  .avatar { display:flex; align-items:center; justify-content:center; font-size:56px; font-weight:bold; color:#fff; background:linear-gradient(135deg,var(--blue),#3b82f6); }
+  .photo { width:100%; height:240px; background:linear-gradient(135deg,var(--blue),#3b82f6); display:flex; align-items:center; justify-content:center; color:#fff; font-size:56px; font-weight:bold; overflow:hidden; }
+  .photo img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
   .info { padding:12px; }
   .info h3 { margin:0 0 6px; font-size:17px; }
   .role { display:inline-block; background:var(--gold); color:#222; padding:3px 10px; border-radius:20px; font-size:13px; }
   .era { margin-top:6px; font-size:12px; color:#666; }
+  footer { text-align:center; font-size:12px; color:#777; padding:0 12px 30px; }
 </style>
 </head>
 <body>
@@ -44,9 +45,10 @@
 </div>
 
 <div class="grid" id="grid"></div>
+<footer>Player photos: Wikipedia / Wikimedia Commons</footer>
 
 <script>
-// type: "Current/Recent" ya "Past" – apne hisaab se badal sakte ho
+// "wiki" optional hai: agar kisi player ki galat photo aaye to Wikipedia ka sahi page title yahan likh do
 const players = [
   { name:"Rohit Sharma", role:"Batter", note:"Opener, ex-captain" },
   { name:"Hardik Pandya", role:"All-rounder", note:"Captain" },
@@ -100,12 +102,36 @@ const players = [
   { name:"Siddhesh Lad", role:"Batter", note:"Domestic Mumbai batter" }
 ];
 
-const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const initials = n => n.split(" ").map(w => w[0]).slice(0,2).join("");
+
+// Wikipedia se photo laata hai (search karke page ki thumbnail uthata hai)
+async function fetchPhoto(p) {
+  const query = p.wiki ? p.wiki : p.name + " cricketer";
+  const url = "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*"
+    + "&generator=search&gsrlimit=1&gsrsearch=" + encodeURIComponent(query)
+    + "&prop=pageimages&piprop=thumbnail&pithumbsize=500";
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const pages = data.query && data.query.pages;
+    if (!pages) return null;
+    const page = Object.values(pages)[0];
+    return page.thumbnail ? page.thumbnail.source : null;
+  } catch (e) { return null; }
+}
 
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
 const roleFilter = document.getElementById("roleFilter");
+const cache = {};
+
+function setPhoto(box, p, src) {
+  if (!src) return;
+  const img = document.createElement("img");
+  img.alt = p.name;
+  img.onload = () => { box.textContent = ""; box.appendChild(img); };
+  img.src = src;   // load na ho to avatar hi rahega
+}
 
 function render() {
   const q = search.value.toLowerCase();
@@ -117,15 +143,9 @@ function render() {
       const card = document.createElement("div");
       card.className = "card";
 
-      const img = document.createElement("img");
-      img.src = `images/${slug(p.name)}.jpg`;
-      img.alt = p.name;
-      img.onerror = () => {               // photo na mile to avatar dikhao
-        const av = document.createElement("div");
-        av.className = "avatar";
-        av.textContent = initials(p.name);
-        img.replaceWith(av);
-      };
+      const box = document.createElement("div");
+      box.className = "photo";
+      box.textContent = initials(p.name);
 
       const info = document.createElement("div");
       info.className = "info";
@@ -133,8 +153,11 @@ function render() {
         <span class="role">${p.role}</span>
         <div class="era">${p.note}</div>`;
 
-      card.append(img, info);
+      card.append(box, info);
       grid.appendChild(card);
+
+      if (p.name in cache) setPhoto(box, p, cache[p.name]);
+      else fetchPhoto(p).then(src => { cache[p.name] = src; setPhoto(box, p, src); });
     });
 }
 
