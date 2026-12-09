@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,9 +35,9 @@
 </header>
 
 <div class="controls">
-  <input id="search" type="text" placeholder="प्लेयर का नाम खोजो...">
+  <input id="search" type="text" placeholder="Search player name...">
   <select id="roleFilter">
-    <option value="">सभी Roles</option>
+    <option value="">All Roles</option>
     <option>Batter</option>
     <option>Wicketkeeper-Batter</option>
     <option>All-rounder</option>
@@ -51,9 +51,9 @@
 
 <script>
 /*
- Optional fields:
-   img:  "images/naam.jpg" ya koi direct image link -> sabse pehle yahi use hoga (100% sahi photo ka tareeka)
-   wiki: Wikipedia page ka exact title (galat/missing photo ho to)
+ Optional fields for any player:
+   img:  "images/tim-david.jpg" or any direct image link  -> used FIRST (most reliable, real photo)
+   wiki: exact Wikipedia page title, e.g. "Tim David (cricketer)" -> use if a photo is wrong or missing
 */
 const players = [
   { name:"Rohit Sharma", role:"Batter", note:"Opener, ex-captain" },
@@ -94,7 +94,7 @@ const players = [
   { name:"Mitchell McClenaghan", role:"Fast Bowler", note:"Left-arm pacer" },
   { name:"Dwayne Bravo", role:"All-rounder", note:"Past player" },
   { name:"Ricky Ponting", role:"Batter", note:"Ex-captain (2013)" },
-  { name:"Mitchell Johnson", wiki:"Mitchell Johnson (cricketer)", role:"Fast Bowler", note:"Past player" },
+  { name:"Mitchell Johnson", role:"Fast Bowler", note:"Past player" },
   { name:"Nathan Coulter-Nile", role:"Fast Bowler", note:"Past player" },
   { name:"Cameron Green", role:"All-rounder", note:"Past player" },
   { name:"Nehal Wadhera", role:"Batter", note:"Middle-order" },
@@ -110,7 +110,9 @@ const players = [
 
 const initials = n => n.split(" ").map(w => w[0]).slice(0,2).join("");
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 
+// Check that an image really loads
 const canLoad = src => new Promise(res => {
   if (!src) return res(false);
   const i = new Image();
@@ -119,29 +121,51 @@ const canLoad = src => new Promise(res => {
   i.src = src;
 });
 
-// Wikipedia page se photo, par sirf tab jab page kisi cricketer ka ho
-async function wikiPhoto(title) {
+// Wikipedia page -> photo, only if the page is about the SAME person and a cricketer
+async function wikiPhoto(title, player) {
   try {
-    const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g,"_")) + "?redirect=true");
+    const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" +
+      encodeURIComponent(title.replace(/ /g,"_")) + "?redirect=true");
     if (!r.ok) return null;
     const d = await r.json();
     if (d.type === "disambiguation") return null;
-    const text = ((d.description || "") + " " + (d.extract || "")).toLowerCase();
-    if (!text.includes("cricket")) return null;          // cricketer nahi -> galat page, skip
+
+    const text = norm((d.description || "") + " " + (d.extract || ""));
+    if (!text.includes("cricket")) return null;            // not a cricketer page
+
+    const parts = norm(player.name).split(" ");
+    const first = parts[0], last = parts[parts.length - 1];
+    const pageTitle = norm(d.title || "");
+    if (!player.wiki && !(pageTitle.includes(first) && pageTitle.includes(last))) return null; // wrong person
+
     return d.thumbnail ? d.thumbnail.source : null;
   } catch (e) { return null; }
 }
 
+// Wikipedia search -> candidate page titles
+async function wikiSearchTitles(q) {
+  try {
+    const r = await fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=5&srsearch=" + encodeURIComponent(q));
+    const d = await r.json();
+    return (d.query && d.query.search || []).map(x => x.title);
+  } catch (e) { return []; }
+}
+
 async function findPhoto(p) {
-  const sources = [
-    async () => p.img,
-    async () => "images/" + slug(p.name) + ".jpg",
-    () => wikiPhoto(p.wiki || p.name),
-    () => wikiPhoto(p.name + " (cricketer)"),
-    () => wikiPhoto(p.name + " (cricketer, born " + "")   // placeholder, safe fail
-  ];
-  for (const s of sources) {
-    const src = await s();
+  // 1) your own photo (best / real photo)
+  for (const s of [p.img, "images/" + slug(p.name) + ".jpg"]) {
+    if (await canLoad(s)) return s;
+  }
+  // 2) exact Wikipedia titles
+  const titles = [p.wiki, p.name, p.name + " (cricketer)"].filter(Boolean);
+  for (const t of titles) {
+    const src = await wikiPhoto(t, p);
+    if (await canLoad(src)) return src;
+  }
+  // 3) Wikipedia search, verified results only
+  const found = await wikiSearchTitles(p.name + " cricketer");
+  for (const t of found) {
+    const src = await wikiPhoto(t, p);
     if (await canLoad(src)) return src;
   }
   return null;
@@ -176,8 +200,8 @@ function render() {
         img.alt = p.name; img.src = src;
         box.appendChild(img);
       };
-      if (p.name in cache) show(cache[p.name]);
-      else findPhoto(p).then(src => { cache[p.name] = src; show(src); });
+      if (p.name in cache) cache[p.name].then(show);
+      else { cache[p.name] = findPhoto(p); cache[p.name].then(show); }
     });
 }
 
