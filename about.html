@@ -1,227 +1,190 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About – Samarth IPL | Mumbai Indians Fan Page</title>
+<meta name="description" content="Samarth IPL – Mumbai Indians ke fans ke liye banaya gaya fan website.">
+<style>
+  :root{
+    --blue:#004ba0; --dark:#071c45; --mid:#0a2a66; --gold:#d1ab3e;
+    --light:#f4f7fc; --text:#1c2333; --muted:#5d6985;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.7}
+  a{text-decoration:none;color:inherit}
+  .container{max-width:1100px;margin:auto;padding:0 20px}
 
-<section class="about-section" id="about">
+  /* NAVBAR */
+  nav{position:sticky;top:0;z-index:50;background:rgba(7,28,69,.95);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{color:#fff;font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo span{color:var(--gold)}
+  .links{display:flex;gap:26px;list-style:none}
+  .links a{color:#dbe5f7;font-size:15px;font-weight:500;padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+  .links a:hover,.links a.active{color:var(--gold);border-color:var(--gold)}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
 
-  <div class="about-container">
+  /* HERO */
+  .hero{background:radial-gradient(circle at 80% 20%,#1f6fd1 0%,var(--mid) 45%,var(--dark) 100%);color:#fff;text-align:center;padding:90px 20px 100px;position:relative;overflow:hidden}
+  .hero::after{content:"MI";position:absolute;right:-20px;bottom:-60px;font-size:260px;font-weight:900;color:rgba(255,255,255,.05)}
+  .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 16px;border-radius:30px;font-size:13px;letter-spacing:1px;margin-bottom:18px}
+  .hero h1{font-size:clamp(32px,6vw,56px);line-height:1.2;margin-bottom:16px}
+  .hero h1 span{color:var(--gold)}
+  .hero p{max-width:640px;margin:0 auto 30px;color:#cfdcf5;font-size:18px}
+  .btn{display:inline-block;padding:13px 30px;border-radius:40px;font-weight:700;font-size:15px;transition:.25s;margin:5px}
+  .btn-gold{background:var(--gold);color:#1b1b1b}
+  .btn-gold:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(209,171,62,.4)}
+  .btn-line{border:2px solid #fff;color:#fff}
+  .btn-line:hover{background:#fff;color:var(--dark)}
 
-    <div class="about-heading">
-      <span>THE CREATOR BEHIND THE WEBSITE</span>
-      <h1>ABOUT THE <b>CREATOR</b></h1>
-      <div class="gold-line"></div>
+  /* SECTIONS */
+  section{padding:80px 0}
+  .alt{background:var(--light)}
+  .title{text-align:center;margin-bottom:50px}
+  .title h2{font-size:clamp(26px,4vw,36px);color:var(--dark)}
+  .title h2::after{content:"";display:block;width:70px;height:4px;background:var(--gold);margin:12px auto 0;border-radius:4px}
+  .title p{color:var(--muted);margin-top:12px}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .about h3{font-size:26px;color:var(--blue);margin-bottom:14px}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .tick{list-style:none;margin-top:10px}
+  .tick li{padding-left:30px;position:relative;margin-bottom:10px}
+  .tick li::before{content:"✔";position:absolute;left:0;color:var(--gold);font-weight:bold}
+  .about-card{background:linear-gradient(135deg,var(--blue),var(--dark));border-radius:22px;padding:40px;color:#fff;box-shadow:0 20px 40px rgba(0,43,100,.3);text-align:center}
+  .about-card .big{font-size:84px;font-weight:900;color:var(--gold);line-height:1}
+  .about-card p{color:#d5e1f8;margin:10px 0 0}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .stat{background:#fff;border-radius:16px;padding:30px 15px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.07);border-top:4px solid var(--gold)}
+  .stat b{display:block;font-size:42px;color:var(--blue)}
+  .stat span{color:var(--muted);font-size:15px}
+
+  /* FEATURES */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border-radius:16px;padding:30px;box-shadow:0 4px 16px rgba(0,0,0,.07);transition:.3s}
+  .card:hover{transform:translateY(-8px);box-shadow:0 14px 30px rgba(0,75,160,.18)}
+  .icon{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#3b82f6);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px}
+  .card h4{font-size:19px;margin-bottom:8px;color:var(--dark)}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* TIMELINE */
+  .timeline{position:relative;max-width:700px;margin:auto}
+  .timeline::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:3px;background:var(--gold)}
+  .t-item{position:relative;padding-left:70px;margin-bottom:30px}
+  .t-item::before{content:"🏆";position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--dark);display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid var(--gold)}
+  .t-item h4{color:var(--blue);font-size:20px}
+  .t-item p{color:var(--muted)}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(135deg,var(--dark),var(--blue));color:#fff;text-align:center}
+  .contact h2{font-size:clamp(26px,4vw,36px);margin-bottom:12px}
+  .contact p{color:#cfdcf5;max-width:560px;margin:0 auto 26px}
+
+  footer{background:#04122e;color:#9fb0d3;text-align:center;padding:28px 20px;font-size:14px}
+  footer b{color:var(--gold)}
+  footer small{display:block;margin-top:8px;color:#6f81a8}
+
+  /* SCROLL ANIMATION */
+  .reveal{opacity:0;transform:translateY(30px);transition:.7s}
+  .reveal.show{opacity:1;transform:none}
+
+  /* MOBILE */
+  @media(max-width:850px){
+    .about{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:1fr}
+    .burger{display:block}
+    .links{position:absolute;top:68px;left:0;right:0;background:var(--dark);flex-direction:column;gap:0;display:none;padding:10px 20px 20px}
+    .links.open{display:flex}
+    .links a{display:block;padding:12px 0}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-in">
+    <a href="index.html" class="logo">Samarth <span>IPL</span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <ul class="links" id="links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="players.html">Players</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="badge">💙 MUMBAI INDIANS FAN WEBSITE</span>
+  <h1>Welcome to <span>Samarth IPL</span></h1>
+  <p>Mumbai Indians ke har fan ke liye ek jagah: players, unki details aur IPL ka jazba.</p>
+  <a href="players.html" class="btn btn-gold">Players Dekho</a>
+  <a href="#story" class="btn btn-line">Hamare Baare Mein</a>
+</header>
+
+<section id="story">
+  <div class="container about reveal">
+    <div>
+      <h3>Ye website kyun banayi?</h3>
+      <p>Samarth IPL ek fan-made website hai, jo Mumbai Indians ke fans ke liye banayi gayi hai. Yahan aap MI ke players ke naam, unke role aur IPL mein unka kaam ek saaf aur sundar design mein dekh sakte ho.</p>
+      <p>Is website ka maksad simple hai: cricket ka pyaar, aur MI ke liye ek chhota sa tribute.</p>
+      <ul class="tick">
+        <li>Mumbai Indians ke players ki list</li>
+        <li>Role ke hisaab se search aur filter</li>
+        <li>Mobile aur computer dono pe tez chalne wali site</li>
+        <li>Fans ke liye, fans ke dwara</li>
+      </ul>
     </div>
-
-    <div class="about-content">
-
-      <div class="about-image">
-        <img src="images/samarth.jpg" alt="Samarth Bahirat">
-        <div class="image-label">
-          <span>WEBSITE CREATOR</span>
-          <h3>SAMARTH BAHIRAT</h3>
-        </div>
-      </div>
-
-      <div class="about-details">
-
-        <span class="small-title">HELLO, WELCOME TO MY WEBSITE</span>
-
-        <h2>Passion for Cricket.<br>
-        Creativity through Technology.</h2>
-
-        <p>
-          I am Samarth Bahirat, a Computer Engineering student
-          with a strong interest in technology, web development
-          and cricket.
-        </p>
-
-        <p>
-          This website is created to celebrate the legacy,
-          achievements and unforgettable moments of Mumbai Indians.
-          It brings together my passion for cricket and my interest
-          in web development.
-        </p>
-
-        <p>
-          As a proud Mumbai Indians fan, I believe that this team
-          represents dedication, teamwork and the spirit of champions.
-        </p>
-
-        <div class="about-stats">
-          <div>
-            <h3>05</h3>
-            <span>IPL TITLES</span>
-          </div>
-          <div>
-            <h3>MI</h3>
-            <span>MY TEAM</span>
-          </div>
-          <div>
-            <h3>45</h3>
-            <span>FAVOURITE JERSEY</span>
-          </div>
-        </div>
-
-        <div class="about-sign">
-          <span>Created with passion by</span>
-          <h3>Samarth Bahirat</h3>
-        </div>
-
-      </div>
+    <div class="about-card">
+      <div class="big">5★</div>
+      <p><b>5 IPL Titles</b></p>
+      <p>2013 • 2015 • 2017 • 2019 • 2020</p>
     </div>
   </div>
 </section>
 
-<style>
-.about-section {
-  background: linear-gradient(135deg,#00102e,#052c68);
-  color: white;
-  padding: 85px 20px;
-  font-family: Arial, sans-serif;
-}
+<section class="alt">
+  <div class="container">
+    <div class="title reveal"><h2>Ek Nazar Mein</h2><p>Website aur team ke kuch khaas aankde</p></div>
+    <div class="stats reveal">
+      <div class="stat"><b data-n="5">0</b><span>IPL Titles</span></div>
+      <div class="stat"><b data-n="50">0</b><span>Players Listed</span></div>
+      <div class="stat"><b data-n="2008">0</b><span>IPL Mein Shuruaat</span></div>
+      <div class="stat"><b data-n="100">0</b><span>% Fan Made</span></div>
+    </div>
+  </div>
+</section>
 
-.about-container {
-  max-width: 1150px;
-  margin: auto;
-}
+<section>
+  <div class="container">
+    <div class="title reveal"><h2>Website Ki Khaasiyat</h2><p>Aapko yahan kya milega</p></div>
+    <div class="cards">
+      <div class="card reveal"><div class="icon">🏏</div><h4>Player Profiles</h4><p>Har player ka naam, role aur team mein uski bhumika ek card mein.</p></div>
+      <div class="card reveal"><div class="icon">🔍</div><h4>Smart Search</h4><p>Naam likho ya role chuno, player turant mil jayega.</p></div>
+      <div class="card reveal"><div class="icon">📱</div><h4>Mobile Friendly</h4><p>Phone, tablet ya laptop, har screen pe perfect dikhne wala design.</p></div>
+    </div>
+  </div>
+</section>
 
-.about-heading {
-  text-align: center;
-  margin-bottom: 55px;
-}
+<section class="alt">
+  <div class="container">
+    <div class="title reveal"><h2>Mumbai Indians Ka Safar</h2><p>5 baar ke champions</p></div>
+    <div class="timeline">
+      <div class="t-item reveal"><h4>2013 – Pehla Khitaab</h4><p>MI ne apna pehla IPL trophy jeeta.</p></div>
+      <div class="t-item reveal"><h4>2015 – Doosra Khitaab</h4><p>Phir se champion ban kar wapsi.</p></div>
+      <div class="t-item reveal"><h4>2017 – Teesra Khitaab</h4><p>Final mein ek run se romanchak jeet.</p></div>
+      <div class="t-item reveal"><h4>2019 – Chautha Khitaab</h4><p>Ek aur close final mein trophy MI ke naam.</p></div>
+      <div class="t-item reveal"><h4>2020 – Paanchva Khitaab</h4><p>Back-to-back titles ke saath 5 star champion.</p></div>
+    </div>
+  </div>
+</section>
 
-.about-heading span,
-.small-title {
-  color: #d8b65c;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.about-heading h1 {
-  font-size: 38px;
-  margin: 15px 0;
-}
-
-.about-heading b {
-  color: #e5bd55;
-}
-
-.gold-line {
-  width: 75px;
-  height: 3px;
-  background: #e5bd55;
-  margin: auto;
-}
-
-.about-content {
-  display: grid;
-  grid-template-columns: 0.85fr 1.4fr;
-  gap: 55px;
-  align-items: center;
-}
-
-.about-image {
-  position: relative;
-  border: 2px solid #d8b65c;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.about-image img {
-  width: 100%;
-  height: 450px;
-  object-fit: cover;
-  display: block;
-  background: #102f68;
-}
-
-.image-label {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: linear-gradient(transparent,#00102e);
-  padding: 35px 20px 20px;
-}
-
-.image-label span {
-  font-size: 11px;
-  color: #e5bd55;
-  letter-spacing: 2px;
-}
-
-.image-label h3 {
-  margin-bottom: 0;
-}
-
-.about-details h2 {
-  font-size: 32px;
-  line-height: 1.3;
-  margin: 18px 0;
-}
-
-.about-details p {
-  color: #d2dced;
-  line-height: 1.9;
-  font-size: 15px;
-}
-
-.about-stats {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.about-stats div {
-  border: 1px solid #b99545;
-  border-radius: 9px;
-  padding: 15px 8px;
-  text-align: center;
-  background: #ffffff0a;
-}
-
-.about-stats h3 {
-  color: #e5bd55;
-  font-size: 27px;
-  margin: 0 0 8px;
-}
-
-.about-stats span {
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.about-sign {
-  border-left: 3px solid #e5bd55;
-  padding-left: 15px;
-  margin-top: 30px;
-}
-
-.about-sign span {
-  color: #b9c8df;
-  font-size: 13px;
-}
-
-.about-sign h3 {
-  color: #e5bd55;
-  margin-top: 7px;
-}
-
-@media(max-width:750px) {
-  .about-content {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .about-image img {
-    height: 350px;
-  }
-
-  .about-heading h1 {
-    font-size: 28px;
-  }
-
-  .about-details h2 {
-    font-size: 25px;
-  }
-}
-</style>
+<section class="contact" id="contact">
+  <div class="container reveal">
